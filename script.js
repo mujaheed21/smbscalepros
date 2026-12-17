@@ -23,7 +23,7 @@ briefForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = new FormData(briefForm);
   const brief = [
-    'BOROUGH GROWTH — FOUNDING CLIENT BRIEF',
+    'smbscalepros.com — FOUNDING CLIENT BRIEF',
     `Name: ${data.get('name')}`,
     `Business: ${data.get('business')}`,
     `Primary market: ${data.get('borough')}`,

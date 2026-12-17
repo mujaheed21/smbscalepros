@@ -1,4 +1,4 @@
-# Borough Growth
+# smbscalepros.com
 
 Production static site. Open index.html to preview, or serve this directory with any static web host. No build step, database, or API keys are required.
 
