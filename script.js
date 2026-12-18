@@ -27,63 +27,71 @@ navigation?.querySelectorAll("a").forEach((link) => {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-const briefForm = document.querySelector("#brief-form");
-const formStatus = document.querySelector("#form-status");
+const forms = document.querySelectorAll(".brief-form");
+const widgets = new WeakMap();
 
-const captcha = document.querySelector("#captcha");
-const sitekey = captcha?.dataset.sitekey;
-let widget;
-if (sitekey) {
-  captcha.hidden = false;
+if (forms.length) {
   window.renderEnquiryCaptcha = () => {
-    widget = window.grecaptcha.render(captcha, {
-      sitekey,
-      size: captcha.clientWidth < 304 ? "compact" : "normal",
-    });
+    for (const form of forms) {
+      const captcha = form.querySelector("[data-sitekey]");
+      captcha.hidden = false;
+      const id = window.grecaptcha.render(captcha, {
+        sitekey: captcha.dataset.sitekey,
+        size: captcha.clientWidth < 304 ? "compact" : "normal",
+      });
+      widgets.set(form, id);
+    }
   };
   const api = document.createElement("script");
   api.src = "https://www.google.com/recaptcha/api.js?onload=renderEnquiryCaptcha&render=explicit";
   api.onerror = () => {
-    formStatus.textContent = "CAPTCHA couldn’t load. Please refresh the page and try again.";
+    for (const form of forms) {
+      form.querySelector(".form-status").textContent =
+        "CAPTCHA couldn’t load. Please refresh or email info@outreach.smbscalepros.com.";
+    }
   };
   document.head.append(api);
 }
 
-briefForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const button = briefForm.querySelector('button[type="submit"]');
-  if (button.disabled) return;
-  if (sitekey && widget === undefined) {
-    formStatus.textContent = "Waiting for CAPTCHA. If it doesn’t appear, refresh the page.";
-    return;
-  }
-  if (sitekey && !window.grecaptcha.getResponse(widget)) {
-    formStatus.textContent = "Please complete the CAPTCHA before sending.";
-    return;
-  }
-  button.disabled = true;
-  button.textContent = "Sending…";
-  formStatus.textContent = "";
-  try {
-    const response = await fetch(briefForm.action, {
-      method: "POST",
-      body: new FormData(briefForm),
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(30000),
-    });
-    const result = await response.json();
-    if (!response.ok || result.ok === false || result.errors?.length) {
-      formStatus.textContent = result.errors?.[0]?.message ||
-        "We couldn’t send your enquiry. Check your details and try again.";
+for (const briefForm of forms) {
+  const formStatus = briefForm.querySelector(".form-status");
+  briefForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const widget = widgets.get(briefForm);
+    const button = briefForm.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    if (widget === undefined) {
+      formStatus.textContent = "Waiting for CAPTCHA. If it doesn’t appear, refresh the page.";
       return;
     }
-    briefForm.reset();
-    formStatus.textContent = "Thank you! Your enquiry was received. We’ll reply by email.";
-  } catch {
-    formStatus.textContent = "We couldn’t confirm delivery. Your details are still here. Please check your connection and try again.";
-  } finally {
-    button.disabled = false;
-    if (sitekey) window.grecaptcha.reset(widget);
-    button.textContent = "Send enquiry";
-  }
-});
+    if (!window.grecaptcha.getResponse(widget)) {
+      formStatus.textContent = "Please complete the CAPTCHA before sending.";
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Sending…";
+    formStatus.textContent = "";
+    try {
+      const response = await fetch(briefForm.action, {
+        method: "POST",
+        body: new FormData(briefForm),
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok === false || result.errors?.length) {
+        formStatus.textContent = result.errors?.[0]?.message ||
+          "We couldn’t send your enquiry. Check your details and try again.";
+        return;
+      }
+      briefForm.reset();
+      formStatus.textContent = "Thank you! Your enquiry was received. We’ll reply by email.";
+    } catch {
+      formStatus.textContent = "We couldn’t confirm delivery. Your details are still here. Please check your connection and try again.";
+    } finally {
+      button.disabled = false;
+      window.grecaptcha.reset(widget);
+      button.textContent = "Send enquiry";
+    }
+  });
+}
