@@ -1301,7 +1301,12 @@ h3 {
 }
 
 [data-sitekey] {
-  overflow-x: auto;
+  container-type: inline-size;
+}
+@container (max-width: 303px) {
+  [data-sitekey] > div:first-child {
+    zoom: min(1, calc(100cqw / 304px));
+  }
 }
 
 .hero-form {
