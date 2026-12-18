@@ -1,4 +1,7 @@
 SEO skills | 2026-12-18 | /images/queens-electrical.webp | Electrician checking a tablet beside a panel | titles-guide
+SEO title: How to Write SEO Titles for Service Pages
+Description: See how a local electrician can turn a vague page title into a clear search result.
+CTA: Use the examples to rewrite your own titles and track clicks.
 
 # Write a page title customers can recognize
 

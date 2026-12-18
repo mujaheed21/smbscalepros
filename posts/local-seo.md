@@ -1,4 +1,7 @@
 Local SEO | 2026-12-18 | /images/brooklyn-roofing.webp | Roofer inspecting a Brooklyn roof | local-guide
+SEO title: 15-Minute Local SEO Audit for Service Pages
+Description: Check whether your service page matches local searches, answers customer questions and makes booking easy.
+CTA: Run the 15-minute audit on your phone.
 
 # How to audit a local service page in 15 minutes
 

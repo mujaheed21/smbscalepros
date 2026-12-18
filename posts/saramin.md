@@ -1,4 +1,7 @@
 Success stories | 2026-12-18 | /blog/media/results.svg | Organic Google Search traffic increased 102 percent year over year during the 2019 hiring season
+SEO title: Saramin SEO Case Study: 102% Traffic Growth
+Description: Saramin’s organic Google traffic grew 102% compared with the previous hiring season.
+CTA: Explore the crawl fixes and content changes behind the campaign.
 
 # How Saramin doubled organic traffic during hiring season
 

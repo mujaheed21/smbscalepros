@@ -35,7 +35,8 @@ def publish(url, title, summary, image, content, kind="article"):
 <title>{title} | SMB Scale Pros</title>
 <meta name="description" content="{summary}">
 <link rel="canonical" href="{base}{url}">
-<meta property="og:title" content="{title}">
+<meta property="og:url" content="{base}{url}">
+<meta property="og:title" content="{title} | SMB Scale Pros">
 <meta property="og:type" content="{kind}">
 <meta property="og:image" content="{base}{image}">
 <meta property="og:description" content="{summary}">
@@ -47,13 +48,21 @@ def publish(url, title, summary, image, content, kind="article"):
 
 def load(path):
     meta, heading, summary, body = path.read_text().split("\n\n", 3)
-    category, day, image, alt, *video = meta.splitlines()[0].split(" | ")
+    info, *fields = meta.splitlines()
+    category, day, image, alt, *video = info.split(" | ")
+    seo = dict(field.split(": ", 1) for field in fields)
+    for key in ("SEO title", "Description", "CTA"):
+        if not seo.get(key, "").strip():
+            raise ValueError(f"{path} needs a {key} field")
+
     assert (root / image.lstrip("/")).is_file(), image
     if video:
         clip = f"/blog/media/{video[0]}.mp4"
         assert (root / clip.lstrip("/")).is_file() and "[video]" in body
         body = body.replace("[video]", f'<video controls playsinline preload="metadata" aria-label="Silent recap of the steps above" src="{clip}"></video>')
-    return dict(category=escape(category), date=day, image=image, alt=escape(alt),
+    return dict(seo_title=escape(seo["SEO title"]),
+                description=escape(seo["Description"] + " " + seo["CTA"]),
+                category=escape(category), date=day, image=image, alt=escape(alt),
                 title=escape(heading.removeprefix("# ")), summary=escape(summary),
                 published=date.fromisoformat(day).strftime("%B %d, %Y"),
                 url=f"/blog/{path.stem}/", body=markdown.markdown(body, extensions=["tables"]))
@@ -72,8 +81,9 @@ intro = "Practical SEO lessons, case studies and success stories for small busin
 listing = f"""<p class="eyebrow"><span></span> SMB SCALE PROS BLOG</p>
 <h1>Search skills for small businesses</h1><p class="intro">{intro}</p>
 <div class="stories">{''.join(card(p, i == 0) for i, p in enumerate(posts))}</div>"""
-publish("/blog/", "SEO guides and case studies", intro, posts[0]["image"], listing, "website")
+publish("/blog/", "Small Business SEO Guides &amp; Case Studies",
+        "Learn how to improve local visibility, write page titles and track qualified leads. Browse our SEO guides and case studies for small businesses.", posts[0]["image"], listing, "website")
 for i, post in enumerate(posts):
     others = posts[i+1:] + posts[:i]
     content = template.substitute(post, related="".join(map(card, others[:2])))
-    publish(post["url"], post["title"], post["summary"], post["image"], content)
+    publish(post["url"], post["seo_title"], post["description"], post["image"], content)

@@ -1,4 +1,7 @@
 Case studies | 2026-12-18 | /images/nyc-renovation.webp | Contractor measuring a window opening
+SEO title: Quote Requests vs. Bookings: A Worked Example
+Description: More quote requests can still mean fewer bookings.
+CTA: Compare the sample figures for a window installer and learn how to measure lead quality.
 
 # A window installer gets more quotes from fewer visits
 

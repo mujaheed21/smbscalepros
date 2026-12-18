@@ -1,4 +1,7 @@
 SEO skills | 2026-12-18 | /blog/media/connected-pages.svg | Two web pages connected by a link
+SEO title: Internal Linking for Service Websites
+Description: Help visitors move from a helpful guide to a service page and a quote form.
+CTA: Follow these three steps to find useful internal links on your site.
 
 # Find three useful internal links on your website
 
