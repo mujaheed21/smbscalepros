@@ -7,6 +7,7 @@ from string import Template
 import re
 
 import markdown
+from structured_data import generate
 
 root = Path(__file__).resolve().parents[1]
 home = (root / "index.html").read_text()
@@ -87,3 +88,5 @@ for i, post in enumerate(posts):
     others = posts[i+1:] + posts[:i]
     content = template.substitute(post, related="".join(map(card, others[:2])))
     publish(post["url"], post["seo_title"], post["description"], post["image"], content)
+
+generate(root)
