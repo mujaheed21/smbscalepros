@@ -101,7 +101,7 @@ const serviceField = document.querySelector('#brief-form select[name="service"]'
 if (serviceField) {
   const requested = new URLSearchParams(location.search).get("service");
   for (const option of serviceField.options) {
-    if (option.value.toLowerCase().replaceAll(" ", "-") === requested) {
+    if (option.dataset.service === requested) {
       serviceField.value = option.value;
       break;
     }

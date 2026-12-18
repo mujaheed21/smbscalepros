@@ -1,8 +1,8 @@
-Website Design for Small Businesses
+Website Design & Development for Small Businesses
 Make it easy for visitors to call, book or request a quote. Explore our website design process and request a project estimate.
 nyc-renovation
-Website
-# Websites that make booking easier
+Website Design & Development
+# Websites designed to turn visits into bookings
 
 We design websites and landing pages for small businesses. Each page helps a customer understand the service, check whether you cover their area and take the next step.
 

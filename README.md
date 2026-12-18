@@ -1,6 +1,6 @@
 # smbscalepros.com
 
-Digital marketing agency site for SMB Scale Pros. Includes an SVG S-and-arrow logo, Website, Paid Ads and SEO, engagement options, delivery process, team, FAQs, and a contact form. Open index.html to preview, or serve this directory with any static web host. No build step, database, or API keys are required.
+Digital marketing agency site for SMB Scale Pros. Includes an SVG S-and-arrow logo, Website Design & Development, Paid Search & Social Ads and Local & Technical SEO, engagement options, delivery process, team, FAQs, and a contact form. Open index.html to preview, or serve this directory with any static web host. No build step, database, or API keys are required.
 
 Enquiries go to Formspree form moewnwba. Review them in the form’s Submissions tab. The photos are AI-generated illustrations, not client projects. The included Outfit font is distributed under the license in outfit-OFL.txt.
 
