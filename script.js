@@ -30,10 +30,37 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 const briefForm = document.querySelector("#brief-form");
 const formStatus = document.querySelector("#form-status");
 
+const captcha = document.querySelector("#captcha");
+const sitekey = captcha?.dataset.sitekey;
+let widget;
+if (sitekey) {
+  captcha.hidden = false;
+  window.renderEnquiryCaptcha = () => {
+    widget = window.grecaptcha.render(captcha, {
+      sitekey,
+      size: captcha.clientWidth < 304 ? "compact" : "normal",
+    });
+  };
+  const api = document.createElement("script");
+  api.src = "https://www.google.com/recaptcha/api.js?onload=renderEnquiryCaptcha&render=explicit";
+  api.onerror = () => {
+    formStatus.textContent = "CAPTCHA couldn’t load. Please refresh the page and try again.";
+  };
+  document.head.append(api);
+}
+
 briefForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = briefForm.querySelector('button[type="submit"]');
   if (button.disabled) return;
+  if (sitekey && widget === undefined) {
+    formStatus.textContent = "Waiting for CAPTCHA. If it doesn’t appear, refresh the page.";
+    return;
+  }
+  if (sitekey && !window.grecaptcha.getResponse(widget)) {
+    formStatus.textContent = "Please complete the CAPTCHA before sending.";
+    return;
+  }
   button.disabled = true;
   button.textContent = "Sending…";
   formStatus.textContent = "";
@@ -56,6 +83,7 @@ briefForm?.addEventListener("submit", async (event) => {
     formStatus.textContent = "We couldn’t confirm delivery. Your details are still here. Please check your connection and try again.";
   } finally {
     button.disabled = false;
+    if (sitekey) window.grecaptcha.reset(widget);
     button.textContent = "Send enquiry";
   }
 });
