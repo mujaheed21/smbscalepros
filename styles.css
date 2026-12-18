@@ -1537,3 +1537,23 @@ figcaption {
     transition: none !important;
   }
 }
+
+.contact-email,
+.contact-email:hover {
+  color: #fff;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.contact-email:focus-visible {
+  outline-color: #fff;
+}
+
+.contact-layout > *,
+.brief-form > * {
+  min-width: 0;
+}
+
+#captcha {
+  overflow-x: auto;
+}
