@@ -1,0 +1,79 @@
+"""Generate the static blog from trusted editorial Markdown."""
+from datetime import date
+from hashlib import sha256
+from html import escape
+from pathlib import Path
+from string import Template
+import re
+
+import markdown
+
+root = Path(__file__).resolve().parents[1]
+home = (root / "index.html").read_text()
+template = Template((root / "scripts/article.html").read_text())
+version = sha256((root / "blog/blog.css").read_bytes()).hexdigest()[:12]
+base = "https://smbscalepros.com"
+
+
+def shared(fragment):
+    fragment = re.sub(r'((?:href|src)=")(?!/|[a-z]+:)', r'\1/', fragment)
+    return fragment.replace('href="/#main"', 'href="#main"').replace('href="/#top"', 'href="/"')
+
+
+header = shared(home[home.index("<body"):home.index("<main")])
+footer = shared(home[home.index("<footer"):]).replace('href="/"', 'href="#top"')
+assets = shared(home[home.index('<link rel="icon"'):home.index("</head>")])
+
+
+def publish(url, title, summary, image, content, kind="article"):
+    folder = root / url.lstrip("/")
+    folder.mkdir(exist_ok=True)
+    (folder / "index.html").write_text(f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | SMB Scale Pros</title>
+<meta name="description" content="{summary}">
+<link rel="canonical" href="{base}{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:type" content="{kind}">
+<meta property="og:image" content="{base}{image}">
+<meta property="og:description" content="{summary}">
+{assets}<link rel="stylesheet" href="/blog/blog.css?v={version}">
+</head>
+{header}<main class="shell journal" id="main">{content}</main>
+{footer}""")
+
+
+def load(path):
+    meta, heading, summary, body = path.read_text().split("\n\n", 3)
+    category, day, image, alt, *video = meta.splitlines()[0].split(" | ")
+    assert (root / image.lstrip("/")).is_file(), image
+    if video:
+        clip = f"/blog/media/{video[0]}.mp4"
+        assert (root / clip.lstrip("/")).is_file() and "[video]" in body
+        body = body.replace("[video]", f'<video controls playsinline preload="metadata" aria-label="Silent recap of the steps above" src="{clip}"></video>')
+    return dict(category=escape(category), date=day, image=image, alt=escape(alt),
+                title=escape(heading.removeprefix("# ")), summary=escape(summary),
+                published=date.fromisoformat(day).strftime("%B %d, %Y"),
+                url=f"/blog/{path.stem}/", body=markdown.markdown(body, extensions=["tables"]))
+
+
+def card(post, feature=False):
+    return f"""<a class="story {'feature' if feature else ''}" href="{post['url']}">
+<img src="{post['image']}" alt="" loading="{'eager' if feature else 'lazy'}">
+<div><span class="badge">{post['category']}</span>
+<h2>{post['title']}</h2><p>{post['summary']}</p><strong>Read article →</strong></div></a>"""
+
+
+posts = sorted(map(load, sorted((root / "posts").glob("*.md"))),
+               key=lambda post: post["date"], reverse=True)
+intro = "Practical SEO lessons, case studies and success stories for small business owners."
+listing = f"""<p class="eyebrow"><span></span> SMB SCALE PROS BLOG</p>
+<h1>Search skills for small businesses</h1><p class="intro">{intro}</p>
+<div class="stories">{''.join(card(p, i == 0) for i, p in enumerate(posts))}</div>"""
+publish("/blog/", "SEO guides and case studies", intro, posts[0]["image"], listing, "website")
+for i, post in enumerate(posts):
+    others = posts[i+1:] + posts[:i]
+    content = template.substitute(post, related="".join(map(card, others[:2])))
+    publish(post["url"], post["title"], post["summary"], post["image"], content)

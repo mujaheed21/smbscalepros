@@ -5,3 +5,11 @@ Full-service digital marketing agency site for SMB Scale Pros. Includes an SVG S
 Enquiries go to Formspree form moewnwba. Review them in the form’s Submissions tab. The photos are AI-generated illustrations, not client projects. The included Outfit font is distributed under the license in outfit-OFL.txt.
 
 After changing `styles.css`, `script.js`, or `logo-mark.svg`, run `python3 scripts/version_assets.py` before committing. This updates their content-based URL versions in `index.html`, preventing the host's seven-day asset cache from mixing old styles or logos with a new page.
+
+## Publishing a blog post
+
+Copy `scripts/post-template.md` to `posts/your-article-slug.md`. The filename becomes the permanent URL at `/blog/your-article-slug/`. Keep the blank lines between metadata, headline, summary and body. The first line contains category, ISO publication date, cover image path and alternative text separated by spaced pipes. Use plain text for the headline and summary and Markdown for the body. Only use trusted editorial content.
+
+For an optional video, place an MP4 in `blog/media/`, append ` | filename` without the extension to the metadata line, and add `[video]` on a line by itself between paragraphs. Include a text equivalent for silent visuals and captions for speech. Credit external studies and label fictional examples.
+
+Install Python Markdown once with `python3 -m pip install Markdown`. Run `python3 scripts/build_blog.py` after editing posts, the shared homepage navigation, asset versions or blog styles. The newest article leads the listing, with filenames breaking date ties. Articles publish immediately when deployed, regardless of date. Edit `scripts/article.html` for the shared layout. Preview with `python3 -m http.server 8000` at http://localhost:8000/blog/. Commit the source and generated blog pages together. When retiring a post, remove its generated folder too.
