@@ -1,4 +1,4 @@
-SEO skills | 2026-12-18 | /images/queens-electrical.webp | Electrician checking a tablet beside a panel | titles
+SEO skills | 2026-12-18 | /images/queens-electrical.webp | Electrician checking a tablet beside a panel | titles-guide
 
 # Write a page title customers can recognize
 

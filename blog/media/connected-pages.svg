@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#c3e6ff"/><stop offset="1" stop-color="#d5f7ee"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".7" y2="1">
+      <stop stop-color="#258cde"/><stop offset="1" stop-color="#084e98"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#185988" flood-opacity=".2"/>
+    </filter>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.6" fill="#246da0" opacity=".18"/>
+    </pattern>
+    <g id="page">
+      <rect width="314" height="260" rx="20" fill="white"/>
+      <path d="M0 46H314" stroke="#dae9ef" stroke-width="2"/>
+      <path d="M24 24h40" stroke="#81a7c6" stroke-width="10" stroke-dasharray="0 17" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="900" height="540" fill="url(#sky)"/>
+  <rect width="900" height="540" fill="url(#dots)"/>
+  <g fill="none" stroke="#388dc6" stroke-width="4" stroke-dasharray="9 11">
+    <path d="M236 245V124Q236 68 292 68H600Q686 68 686 168M222 314Q222 468 340 468H606Q660 468 660 405"/>
+  </g>
+  <g filter="url(#shadow)">
+    <g transform="translate(94 110) rotate(-7 157 130)">
+      <use href="#page"/>
+      <rect x="25" y="68" width="264" height="96" rx="10" fill="#cceafa"/>
+      <circle cx="226" cy="96" r="16" fill="#ffb54d"/>
+      <path d="M26 153l76-65 56 43 37-24 92 55H34Z" fill="#67b3ce"/>
+      <path d="M33 192H222" stroke="#153c65" stroke-width="14" stroke-linecap="round"/>
+      <path d="M31 220H165" stroke="#2b91db" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(493 167) rotate(7 157 130)">
+      <use href="#page"/>
+      <path d="M34 83H228" stroke="#153c65" stroke-width="16" stroke-linecap="round"/>
+      <path d="M31 119H277M31 144H214" stroke="#c5dce8" stroke-width="11" stroke-linecap="round"/>
+      <rect x="26" y="181" width="157" height="48" rx="12" fill="#0b83cf"/>
+      <path d="M77 205h52m-13-13 13 13-13 13" stroke="white" fill="none" stroke-width="5"/>
+    </g>
+    <circle cx="450" cy="265" r="99" fill="url(#blue)" stroke="white" stroke-width="8"/>
+  </g>
+  <g transform="translate(450 265) rotate(-43)" stroke="white" stroke-width="14" fill="none" stroke-linecap="round">
+    <path d="M-13-30H-40a30 30 0 0 0 0 60h27M13-30H40a30 30 0 0 1 0 60H13M-30 0H30"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-SEO skills | 2026-12-18 | /blog/media/links.svg | A repair guide links to a service page and then to a quote form
+SEO skills | 2026-12-18 | /blog/media/connected-pages.svg | Two web pages connected by a link
 
 # Find three useful internal links on your website
 

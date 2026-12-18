@@ -668,19 +668,6 @@ h3 {
   flex-direction: column;
   padding: 1.6rem;
 }
-.service-number {
-  display: flex;
-  justify-content: space-between;
-  color: var(--blue-text);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  font-weight: 700;
-  margin-bottom: 0;
-}
-.service-number span {
-  font-size: 1.4rem;
-  line-height: 1;
-}
 .service-card h3 {
   font-size: 1.22rem;
 }
@@ -753,10 +740,6 @@ h3 {
 .process-grid article {
   border-top: 1px solid #426075;
   padding-top: 1.3rem;
-}
-.process-grid article > span {
-  color: #80d9ff;
-  font-size: 0.85rem;
 }
 .process-grid h3 {
   margin: 0.9rem 0 0.65rem;
@@ -1141,10 +1124,6 @@ h3 {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.service-number {
-  color: #64748b;
-  font-variant-numeric: tabular-nums;
-}
 .service-card {
   border-radius: 1.15rem;
   box-shadow: 0 4px 18px #0f172a04;
@@ -1184,15 +1163,6 @@ h3 {
 .service-card:focus-within {
   border-color: var(--blue);
   box-shadow: 0 0 0 3px #1a7cbc15;
-}
-.process-grid article > span {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid #426075;
-  border-radius: 50%;
-  background: #173b54;
 }
 .process-grid h3 {
   margin-top: 1.2rem;

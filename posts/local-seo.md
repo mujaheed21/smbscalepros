@@ -1,4 +1,4 @@
-Local SEO | 2026-12-18 | /images/brooklyn-roofing.webp | Roofer inspecting a Brooklyn roof | local
+Local SEO | 2026-12-18 | /images/brooklyn-roofing.webp | Roofer inspecting a Brooklyn roof | local-guide
 
 # How to audit a local service page in 15 minutes
 
