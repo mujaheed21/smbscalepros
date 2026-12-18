@@ -32,36 +32,30 @@ const formStatus = document.querySelector("#form-status");
 
 briefForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const data = new FormData(briefForm);
-  const brief = [
-    "smbscalepros.com — GROWTH PROJECT BRIEF",
-    `Name: ${data.get("name")}`,
-    `Business: ${data.get("business")}`,
-    `Website: ${data.get("website") || "Not provided"}`,
-    `Primary market: ${data.get("market")}`,
-    `Service: ${data.get("service")}`,
-    `Project stage: ${data.get("stage")}`,
-    `90-day growth blocker: ${data.get("challenge")}`,
-  ].join("\n");
-
-  let output = document.querySelector("#generated-brief");
-  if (!output) {
-    output = document.createElement("textarea");
-    output.id = "generated-brief";
-    output.setAttribute("aria-label", "Generated growth brief");
-    output.rows = 7;
-    output.readOnly = true;
-    formStatus.after(output);
-  }
-  output.value = brief;
-  formStatus.textContent = "Your brief is ready below.";
-
+  const button = briefForm.querySelector('button[type="submit"]');
+  if (button.disabled) return;
+  button.disabled = true;
+  button.textContent = "Sending…";
+  formStatus.textContent = "";
   try {
-    await navigator.clipboard.writeText(brief);
-    formStatus.textContent =
-      "Brief copied. Paste it into your message to Mujahid, Mustapha, or Huzaifa.";
+    const response = await fetch(briefForm.action, {
+      method: "POST",
+      body: new FormData(briefForm),
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(30000),
+    });
+    const result = await response.json();
+    if (!response.ok || result.ok === false || result.errors?.length) {
+      formStatus.textContent = result.errors?.[0]?.message ||
+        "We couldn’t send your enquiry. Check your details and try again.";
+      return;
+    }
+    briefForm.reset();
+    formStatus.textContent = "Thank you! Your enquiry was received. We’ll reply by email.";
   } catch {
-    formStatus.textContent = "Your brief is ready. Select and copy it below.";
-    output.select();
+    formStatus.textContent = "We couldn’t confirm delivery. Your details are still here. Please check your connection and try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send enquiry";
   }
 });
