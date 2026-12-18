@@ -28,7 +28,7 @@ assets = shared(home[home.index('<link rel="icon"'):home.index("</head>")])
 
 def publish(url, title, summary, image, content, kind="article"):
     folder = root / url.lstrip("/")
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -88,5 +88,26 @@ for i, post in enumerate(posts):
     others = posts[i+1:] + posts[:i]
     content = template.substitute(post, related="".join(map(card, others[:2])))
     publish(post["url"], post["seo_title"], post["description"], post["image"], content)
+
+for path in sorted((root / "scripts/pages").glob("*.md")):
+    title, description, photo, label, body = path.read_text().split("\n", 4)
+    team = path.stem == "team"
+    url = "/team/" if team else f"/services/{path.stem}/"
+    image = f"/images/{photo}.webp"
+    headline, lead, details = body.split("\n\n", 2)
+    contact = "/#contact" if team else f"/?service={path.stem}#contact"
+    visual = "" if team else f'<img class="cover" src="{image}" alt="">'
+    action = "Contact the team" if team else "Request a quote"
+    content = f"""<article class="detail">
+    <header class="detail-head {'team-head' if team else ''}">
+      <div><p class="badge">{escape(label)}</p>
+      <h1>{escape(headline.removeprefix('# '))}</h1>
+      <p class="lede">{escape(lead)}</p>
+      <a class="button" href="{contact}">{action} ↗</a></div>{visual}
+    </header>
+    <div class="prose">{markdown.markdown(details)}
+      <a class="button" href="{contact}">{action} ↗</a>
+    </div></article>"""
+    publish(url, escape(title), escape(description), image, content, "website")
 
 generate(root)

@@ -95,3 +95,15 @@ for (const briefForm of forms) {
     }
   });
 }
+
+// Only accept service links that match a listed option.
+const serviceField = document.querySelector('#brief-form select[name="service"]');
+if (serviceField) {
+  const requested = new URLSearchParams(location.search).get("service");
+  for (const option of serviceField.options) {
+    if (option.value.toLowerCase().replaceAll(" ", "-") === requested) {
+      serviceField.value = option.value;
+      break;
+    }
+  }
+}

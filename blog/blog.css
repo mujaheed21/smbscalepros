@@ -36,3 +36,11 @@
 .prose th{background:#dcecf8}
 .more{margin-top:4rem;border-top:1px solid #cedce7;padding-top:2rem}
 @media(max-width:680px){.stories{grid-template-columns:1fr}.prose{font-size:1.06rem}.journal h1{font-size:2.2rem}}
+
+.detail-head {display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:3rem}
+.detail-head h1 {font-size:clamp(2.3rem,4vw,3.5rem)}
+.detail .button {margin-top:1.4rem;color:white;text-decoration:none}
+.detail .prose {margin-top:4rem}
+.detail li {margin-block:.65rem}
+.team-head {display:block;max-width:680px;margin:auto}
+@media(max-width:850px){.detail-head{grid-template-columns:1fr;gap:1.75rem}.detail .prose{margin-top:2rem}}

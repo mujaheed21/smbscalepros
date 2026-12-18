@@ -25,7 +25,19 @@ def generate(root):
     site = {"@type": "WebSite", "@id": base + "#website", "url": base,
             "name": org["name"], "publisher": publisher, "inLanguage": "en"}
     blog = urljoin(base, "blog/")
-    for path in [root / "index.html", *(root / "blog").rglob("index.html")]:
+    founders = []
+    for person in home.select(".founders .person"):
+        member = {"@type": "Person", "name": text(person.h3), "jobTitle": "Co-founder"}
+        if person.select_one(".founder-bio"):
+            member["description"] = text(person.select_one(".founder-bio"))
+        founders.append(member)
+    services = {}
+    for card in home.select(".service-card"):
+        link = urljoin(base, card.a["href"])
+        services[link] = {"@type": "Service", "@id": link + "#service", "url": link,
+                          "name": text(card.h3), "description": text(card.p), "provider": publisher}
+    for path in [root / "index.html", root / "team/index.html",
+                 *(root / "services").glob("*/index.html"), *(root / "blog").rglob("index.html")]:
         html = path.read_text()
         doc = BeautifulSoup(html, "html.parser")
         url = doc.select_one("link[rel=canonical]")["href"]
@@ -35,16 +47,10 @@ def generate(root):
                 "inLanguage": "en"}
         graph = [org.copy(), site, page]
         if url == base:
-            graph[0]["founder"] = [{"@type": "Person", "name": text(h)}
-                                    for h in doc.select(".founders h3")]
+            graph[0]["founder"] = founders
             page["mainEntity"] = publisher
-            page["about"] = []
-            for card in doc.select(".service-card"):
-                link = base + "#" + card["id"]
-                graph.append({"@type": "Service", "@id": link, "url": link,
-                              "name": text(card.h3), "description": text(card.p),
-                              "provider": publisher})
-                page["about"].append(ref(link))
+            graph.extend(services.values())
+            page["about"] = [ref(service["@id"]) for service in services.values()]
             page["hasPart"] = [{"@type": "Question", "name": text(d.summary),
                                 "acceptedAnswer": {"@type": "Answer", "text": text(d.p)}}
                                for d in doc.select("#faq details")]
@@ -56,8 +62,20 @@ def generate(root):
                              "uploadDate": "2026-12-18", "duration": "PT30S",
                              "publisher": publisher}
         else:
-            trail = [("Home", base), ("Blog", blog)]
-            if url == blog:
+            trail = [("Home", base)]
+            if url.startswith(blog):
+                trail.append(("Blog", blog))
+            if url in services:
+                service = services[url]
+                graph.append(service)
+                page["mainEntity"] = ref(service["@id"])
+                trail.append((service["name"], url))
+            elif url == urljoin(base, "team/"):
+                page["@type"] = "AboutPage"
+                page["mainEntity"] = publisher
+                graph[0]["founder"] = founders
+                trail.append(("Our team", url))
+            elif url == blog:
                 page["@type"] = "CollectionPage"
                 page["mainEntity"] = {"@type": "Blog", "@id": blog + "#blog",
                     "name": text(doc.h1), "url": blog, "publisher": publisher,
