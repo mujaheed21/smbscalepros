@@ -1376,7 +1376,7 @@ h3 {
 .pitch .kicker,.film .kicker{color:var(--teal)}
 .pitch>p:not(.kicker),.film-grid p:not(.kicker),.narrative p:not(.kicker,.mini){font-size:1.13rem;line-height:1.65;max-width:48ch}
 .pitch>p:not(.kicker){color:#eef8ff}
-.pitch .button,.estimator output{background:var(--teal);color:#042e39;border:none}
+.pitch .button{background:var(--teal);color:#042e39;border:none}
 .watch{display:flex;align-items:center;gap:.75rem;font-weight:650;padding:.5rem}
 .watch span{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid #ffffff99;font-size:.75rem}
 .watch:hover,.watch:focus-visible{color:var(--teal)}
@@ -1420,7 +1420,20 @@ h3 {
 .estimator h3,.paths h3{font-size:1.55rem}
 .estimator label{font-weight:600;display:grid;gap:.3rem}
 .estimator input{padding:.7rem;border:1px solid #b2cecd;border-radius:.55rem;width:100%;min-width:0}
-.estimator output{display:block;padding:.8rem 1rem;font-size:clamp(1.5rem,3vw,2.8rem);font-weight:700;overflow-wrap:anywhere;border-radius:.65rem}
+.estimate-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem}
+.estimate-fields label {align-content:start; font-size:.95rem}
+.estimate-fields input {font-size:1rem}
+.estimate-fields small {font-size:.82rem; color:#982332; font-weight:500}
+.estimate-fields small:empty {display:none}
+.estimate-fields input[aria-invalid="true"] {border-color:#aa3241}
+.returns {margin:0; font-variant-numeric:tabular-nums}
+.returns div {display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1rem; padding:.7rem 0; border-bottom:1px solid #c2dedc}
+.returns dd {margin-left:auto; font-weight:700; color:var(--ink); overflow-wrap:anywhere}
+.returns div:first-child {display:block; background:var(--teal); color:#042e39; padding:.9rem 1rem; border-radius:.8rem; font-weight:600; border:none}
+.returns div:first-child dd {font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.25}
+.estimator .button {background:#076a79}
+.estimator .button:hover {background:#054a58}
+@media(max-width:520px){.estimate-fields{grid-template-columns:1fr}}
 .trades,.people{background:#f0f6fa}
 .trade-grid{grid-template-columns:1fr 1fr;margin:2.5rem 0 1.5rem}
 .trade-grid figure{position:relative;overflow:hidden;border-radius:1.25rem;background:#06233a}

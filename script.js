@@ -108,19 +108,43 @@ if (serviceField) {
   }
 }
 
-const spend = document.querySelector("#spend");
-const jobs = document.querySelector("#jobs");
-const cost = document.querySelector("#cost");
-if (cost) {
+const estimator = document.querySelector(".estimator");
+if (estimator) {
+  const fields = [...estimator.querySelectorAll("input")];
   const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-  function updateCost() {
-    const amount = spend.valueAsNumber;
-    const count = jobs.valueAsNumber;
-    cost.value = amount >= 0 && Number.isFinite(amount) && Number.isInteger(count) && count > 0
-      ? dollars.format(amount / count)
-      : "Enter a budget and at least one booked job.";
+  const messages = {
+    spend: "Enter $0 or more, to the nearest cent.",
+    leads: "Enter a whole number of leads, zero or more.",
+    rate: "Enter a percentage from 0 to 100.",
+    "job-value": "Enter $0 or more, to the nearest cent.",
+  };
+
+  function display(id, value) {
+    document.getElementById(id).textContent = Number.isFinite(value)
+      ? (id === "roas" ? value.toFixed(2) + "×" : dollars.format(value))
+      : "—";
   }
-  spend.addEventListener("input", updateCost);
-  jobs.addEventListener("input", updateCost);
-  updateCost();
+
+  function calculate() {
+    const [spend, leads, rate, value] = fields.map((field) => {
+      const valid = field.validity.valid;
+      field.setAttribute("aria-invalid", String(!valid));
+      document.getElementById(field.id + "-error").textContent =
+        valid ? "" : messages[field.id];
+      return valid ? field.valueAsNumber : NaN;
+    });
+    const customers = leads * (rate / 100);
+    const revenue = customers * value;
+    display("revenue", revenue);
+    display("cpl", spend / leads);
+    display("cac", spend / customers);
+    display("roas", revenue / spend);
+    display("remaining", revenue - spend);
+  }
+
+  estimator.addEventListener("input", calculate);
+  estimator.querySelector("a").addEventListener("click", () => {
+    if (serviceField && !serviceField.value) serviceField.value = "Paid Search & Social Ads";
+  });
+  calculate();
 }
