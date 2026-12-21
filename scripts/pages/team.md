@@ -20,7 +20,9 @@ Former Head of QA. Mustapha has completed more than 5,000 tasks across SEO and q
 
 ## Huzaifa Dokaji
 
-**Co-founder**
+**Co-founder & Head of Business Strategy**
+
+Huzaifa leads business strategy at SMB Scale Pros. A skilled salesperson and entrepreneur, he has started several businesses of his own. That experience shapes the questions he asks when planning a campaign. Who is most likely to buy? What matters to them? What would help them take the next step?
 
 Huzaifa is an Edward Giuliano Global Fellow, researcher and multilingual translator. He specializes in archival research and data analysis. His work explores sectarian identity and conflict, gender and transnationalism in Muslim West Africa.
 

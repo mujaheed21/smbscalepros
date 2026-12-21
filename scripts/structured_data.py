@@ -27,7 +27,7 @@ def generate(root):
     blog = urljoin(base, "blog/")
     founders = []
     for person in home.select(".founders .person"):
-        member = {"@type": "Person", "name": text(person.h3), "jobTitle": "Co-founder"}
+        member = {"@type": "Person", "name": text(person.h3), "jobTitle": text(person.p)}
         if person.select_one(".founder-bio"):
             member["description"] = text(person.select_one(".founder-bio"))
         founders.append(member)
