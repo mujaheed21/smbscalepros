@@ -1539,3 +1539,25 @@ h3 {
   .origin {grid-template-columns:1fr;gap:1.5rem}
   .origin :is(h1,h2) {font-size:min(14.5cqi,5rem)}
 }
+
+.journey .feature-list {
+  margin-block:auto 1.25rem;
+  border-top:1px solid var(--line);
+  padding-top:1.2rem;
+  font-size:.96rem;
+  line-height:1.45;
+  color:var(--ink);
+}
+.journey .feature-list li {padding-left:1.6rem}
+.journey .feature-list li::before {
+  top:.22rem;
+  width:1rem;
+  height:1rem;
+  display:grid;
+  place-items:center;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+  font-size:.7rem;
+  line-height:1;
+}
+.journey .service-card .text-link {border:0;margin-top:0;padding-top:0}
