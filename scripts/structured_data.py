@@ -28,6 +28,8 @@ def generate(root):
     founders = []
     for person in home.select(".founders .person"):
         member = {"@type": "Person", "name": text(person.h3), "jobTitle": text(person.p)}
+        if person.img:
+            member["image"] = urljoin(base, person.img["src"])
         if person.select_one(".founder-bio"):
             member["description"] = text(person.select_one(".founder-bio"))
         founders.append(member)

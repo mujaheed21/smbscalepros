@@ -1487,3 +1487,20 @@ h3 {
     }
   }
 }
+
+.founders .person:has(.portrait) {display:block;overflow:hidden;padding:0}
+.founders .portrait + div {padding:1.4rem}
+.portrait {display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:var(--raised)}
+.portrait img {position:absolute;width:100%;height:100%;object-fit:cover;object-position:center top;max-width:none}
+.portrait.mustapha img {width:196%;height:196%;left:-41%}
+.portrait.dokaji img {width:174%;height:174%;left:-31%}
+.prose .portrait {float:left;width:min(34%,210px);border-radius:1rem;margin:0 1.6rem 1rem 0;clear:both}
+.prose:has(.portrait) h2:not(.portrait + h2) {clear:both}
+@media(max-width:520px){
+  .prose .portrait {float:none;width:70%;margin:2rem auto 1rem}
+  .prose .portrait + h2 {margin-top:1rem}
+}
+
+.prose .profile {display:flow-root;margin-block:2rem}
+.prose .profile h2 {margin-top:0}
+.prose .profile .portrait {margin-top:0}

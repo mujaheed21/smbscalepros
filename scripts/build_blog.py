@@ -21,6 +21,24 @@ def shared(fragment):
     return fragment.replace('href="/#main"', 'href="#main"').replace('href="/#top"', 'href="/"')
 
 
+portraits = {}
+for slug, name, initials in [
+    ("mujahid", "Mujahid Khalid", "MK"),
+    ("mustapha", "Mustapha Adam", "MA"),
+    ("dokaji", "Huzaifa Dokaji", "HD"),
+]:
+    photo = next((root / "images/team" / (slug + ext)
+                  for ext in (".webp", ".jpg", ".jpeg", ".png")
+                  if (root / "images/team" / (slug + ext)).is_file()), None)
+    portrait = f'<span aria-hidden="true">{initials}</span>'
+    if photo:
+        url = "/" + photo.relative_to(root).as_posix()
+        portrait = f'<picture class="portrait {slug}"><img src="{url}" alt="{name}" loading="lazy"></picture>'
+        portraits[name] = portrait
+    home = re.sub(f'<span aria-hidden="true">{initials}</span>|<picture class="portrait {slug}">.*?</picture>',
+                  portrait, home)
+(root / "index.html").write_text(home)
+
 header = shared(home[home.index("<body"):home.index("<main")])
 footer = shared(home[home.index("<footer"):]).replace('href="/"', 'href="#top"')
 assets = shared(home[home.index('<link rel="icon"'):home.index("</head>")])
@@ -97,6 +115,13 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
     headline, lead, details = body.split("\n\n", 2)
     contact = "/#contact" if team else f"/?service={path.stem}#contact"
     visual = "" if team else f'<img class="cover" src="{image}" alt="">'
+    details = markdown.markdown(details)
+    if team:
+        for name, portrait in portraits.items():
+            heading = f"<h2>{escape(name)}</h2>"
+            details = re.sub(re.escape(heading) + r".*?(?=<h2>|$)",
+                             lambda m: '<section class="profile">' + portrait + m[0] + '</section>',
+                             details, flags=re.S)
     action = "Contact the team" if team else "Request a quote"
     content = f"""<article class="detail">
     <header class="detail-head {'team-head' if team else ''}">
@@ -105,7 +130,7 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
       <p class="lede">{escape(lead)}</p>
       <a class="button" href="{contact}">{action} ↗</a></div>{visual}
     </header>
-    <div class="prose">{markdown.markdown(details)}
+    <div class="prose">{details}
       <a class="button" href="{contact}">{action} ↗</a>
     </div></article>"""
     publish(url, escape(title), escape(description), image, content, "website")
