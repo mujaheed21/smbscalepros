@@ -22,7 +22,7 @@ Former Head of QA. Mustapha has completed more than 5,000 tasks across SEO and q
 
 **Co-founder**
 
-> Sample bio pending confirmation. Huzaifa connects ad campaigns to landing pages and reviews which enquiries lead to booked work.
+Huzaifa is an Edward Giuliano Global Fellow, researcher and multilingual translator. He specializes in archival research and data analysis. His work explores sectarian identity and conflict, gender and transnationalism in Muslim West Africa.
 
 ## Who writes the guides?
 
