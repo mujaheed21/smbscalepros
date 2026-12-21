@@ -33,6 +33,7 @@ for slug, name, initials in [
     portrait = f'<span aria-hidden="true">{initials}</span>'
     if photo:
         url = "/" + photo.relative_to(root).as_posix()
+        url += "?v=" + sha256(photo.read_bytes()).hexdigest()[:12]
         portrait = f'<picture class="portrait {slug}"><img src="{url}" alt="{name}" loading="lazy"></picture>'
         portraits[name] = portrait
     home = re.sub(f'<span aria-hidden="true">{initials}</span>|<picture class="portrait {slug}">.*?</picture>',
