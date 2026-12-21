@@ -113,7 +113,7 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
     team = path.stem == "team"
     url = "/team/" if team else f"/services/{path.stem}/"
     image = f"/images/{photo}.webp"
-    contact = "/#contact" if team else f"/?service={path.stem}#contact"
+    contact = "/contact/" if team else f"/contact/?service={path.stem}"
     visual = "" if team else f'<img class="cover" src="{image}" alt="">'
     if team:
         intro, details = body.split("\n\n## ", 1)
@@ -159,5 +159,14 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
       <a class="button" href="{contact}">{action} ↗</a>
     </div></article>"""
     publish(url, escape(title), escape(description), image, content, "website")
+
+# Keep the detailed form and CAPTCHA configuration identical across both pages.
+start = home.index('<form class="brief-form" id="brief-form"')
+form = home[start:home.index("</form>", start) + len("</form>")]
+form = form.replace('value="Homepage detailed enquiry"', 'value="Contact page"')
+contact_page = Template((root / "scripts/contact.html").read_text())
+publish("/contact/", "Contact Us – Talk to a Founder",
+        "Need help with website design, paid ads or local SEO? Tell the founders of SMB Scale Pros about your goals and request a tailored proposal today.",
+        "/images/team/mustapha.webp", contact_page.substitute(form=form), "website")
 
 generate(root)

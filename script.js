@@ -143,8 +143,5 @@ if (estimator) {
   }
 
   estimator.addEventListener("input", calculate);
-  estimator.querySelector("a").addEventListener("click", () => {
-    if (serviceField && !serviceField.value) serviceField.value = "Paid Search & Social Ads";
-  });
   calculate();
 }

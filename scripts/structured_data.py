@@ -38,7 +38,7 @@ def generate(root):
         link = urljoin(base, card.a["href"])
         services[link] = {"@type": "Service", "@id": link + "#service", "url": link,
                           "name": text(card.h3), "description": text(card.p), "provider": publisher}
-    for path in [root / "index.html", root / "team/index.html",
+    for path in [root / "index.html", root / "team/index.html", root / "contact/index.html",
                  *(root / "services").glob("*/index.html"), *(root / "blog").rglob("index.html")]:
         html = path.read_text()
         doc = BeautifulSoup(html, "html.parser")
@@ -77,6 +77,12 @@ def generate(root):
                 page["mainEntity"] = publisher
                 graph[0]["founder"] = founders
                 trail.append(("Our team", url))
+            elif url == urljoin(base, "contact/"):
+                page["@type"] = "ContactPage"
+                page["mainEntity"] = publisher
+                graph[0]["contactPoint"] = {"@type": "ContactPoint", "contactType": "sales",
+                                            "email": org["email"], "url": url}
+                trail.append(("Contact us", url))
             elif url == blog:
                 page["@type"] = "CollectionPage"
                 page["mainEntity"] = {"@type": "Blog", "@id": blog + "#blog",

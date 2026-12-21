@@ -70,3 +70,35 @@
   .profile .portrait {max-width:230px;margin:auto}
   .profile :is(h2,h2 + p) {text-align:center}
 }
+
+.reach {
+  display:grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap:clamp(1rem,2vw,2rem);
+}
+.reach > * {min-width:0;box-shadow:var(--shadow);border-radius:1.5rem}
+.reach-copy {
+  padding:clamp(1.5rem,3.5vw,3.5rem);
+  background:radial-gradient(ellipse at top right,#194e6b,transparent 65%),#0d2940;
+  color:#eef8ff;
+  font-size:1.1rem;
+}
+.reach-copy :is(.kicker,.text-link,.contact-email),.reach-copy li::before {color:#8cdeff}
+.reach-copy .contact-email {display:inline-block;margin-top:1rem;overflow-wrap:anywhere}
+.reach-copy h1 {color:white;line-height:1.05}
+.reach-copy em {font:italic 1.08em Georgia,serif;color:var(--teal)}
+.reach-copy h2 {margin-top:2rem;padding-top:1.75rem;border-top:1px solid #ffffff40;color:white;font-size:1.55rem}
+.reach-copy ul {font-size:1rem;gap:1rem}
+.reach-copy li {padding-left:1.5rem}
+.reach .brief-form {padding:clamp(1rem,2.5vw,2rem);align-content:center}
+.reach .brief-form label {display:block}
+.reach .brief-form label :is(input,select,textarea) {display:block;margin-top:.35rem}
+.reach-faq {max-width:760px;margin:4rem auto 0}
+.reach-faq h2 {text-align:center;margin-bottom:1.5rem}
+@media(max-width:900px){
+  .reach {grid-template-columns:minmax(0,1fr);max-width:670px;margin:auto}
+}
+.reach .reach-jump {display:none}
+@media(max-width:900px){
+  .reach .reach-jump {display:flex;width:fit-content;margin-top:1rem}
+}
