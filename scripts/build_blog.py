@@ -116,16 +116,30 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
     headline, lead, details = body.split("\n\n", 2)
     contact = "/#contact" if team else f"/?service={path.stem}#contact"
     visual = "" if team else f'<img class="cover" src="{image}" alt="">'
-    details = markdown.markdown(details)
     if team:
-        for name, portrait in portraits.items():
-            heading = f"<h2>{escape(name)}</h2>"
-            details = re.sub(re.escape(heading) + r".*?(?=<h2>|$)",
-                             lambda m: '<section class="profile">' + portrait + m[0] + '</section>',
-                             details, flags=re.S)
-    action = "Contact the team" if team else "Request a quote"
+        *members, editorial = details.removeprefix("## ").split("\n## ")
+        profiles = ""
+        for member in members:
+            name, bio = member.split("\n", 1)
+            profiles += f"""<section class="profile">{portraits[name]}
+              <div><h2>{escape(name)}</h2>{markdown.markdown(bio)}</div>
+            </section>"""
+        content = f"""<article class="team-page">
+        <header class="team-head">
+          <p class="badge">{escape(label)}</p>
+          <h1>{escape(headline.removeprefix('# '))}</h1>
+          <p class="lede">{escape(lead)}</p>
+        </header>
+        {profiles}
+        <section class="prose">{markdown.markdown('## ' + editorial)}</section>
+        <a class="button" href="{contact}">Contact the team ↗</a>
+        </article>"""
+        publish(url, escape(title), escape(description), image, content, "website")
+        continue
+    details = markdown.markdown(details)
+    action = "Request a quote"
     content = f"""<article class="detail">
-    <header class="detail-head {'team-head' if team else ''}">
+    <header class="detail-head">
       <div><p class="badge">{escape(label)}</p>
       <h1>{escape(headline.removeprefix('# '))}</h1>
       <p class="lede">{escape(lead)}</p>

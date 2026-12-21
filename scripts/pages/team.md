@@ -1,10 +1,16 @@
 Our Founders and Editorial Team
 Meet the founders of SMB Scale Pros and explore our approach to websites, paid ads and SEO. Contact the team about your next project.
-queens-electrical
+team/mustapha
 Our team
 # Meet the founders
 
-SMB Scale Pros is led by Mujahid Khalid, Mustapha Adam and Huzaifa Dokaji. The founding team helps scope projects and stays involved through delivery.
+Founder Mustapha Adam and co-founders Mujahid Khalid and Huzaifa Dokaji work with you from the first project brief through launch.
+
+## Mustapha Adam
+
+**Founder**
+
+Mustapha is a former Head of QA. He has completed more than 5,000 tasks across SEO and quality assurance.
 
 ## Mujahid Khalid
 
@@ -15,12 +21,6 @@ Mujahid has spent years designing and refining WordPress websites for businesses
 He specializes in Elementor Pro and WooCommerce, refining layouts for phones, tablets and desktops and structuring pages so customers and search engines can understand them.
 
 Mujahid previously served as On-Page Lead at Stryker Digital. He has completed **146 on-page SEO packages across 795 pages**.
-
-## Mustapha Adam
-
-**Co-founder**
-
-Former Head of QA. Mustapha has completed more than 5,000 tasks across SEO and quality assurance.
 
 ## Huzaifa Dokaji
 
