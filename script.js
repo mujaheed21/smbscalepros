@@ -107,3 +107,20 @@ if (serviceField) {
     }
   }
 }
+
+const spend = document.querySelector("#spend");
+const jobs = document.querySelector("#jobs");
+const cost = document.querySelector("#cost");
+if (cost) {
+  const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  function updateCost() {
+    const amount = spend.valueAsNumber;
+    const count = jobs.valueAsNumber;
+    cost.value = amount >= 0 && Number.isFinite(amount) && Number.isInteger(count) && count > 0
+      ? dollars.format(amount / count)
+      : "Enter a budget and at least one booked job.";
+  }
+  spend.addEventListener("input", updateCost);
+  jobs.addEventListener("input", updateCost);
+  updateCost();
+}

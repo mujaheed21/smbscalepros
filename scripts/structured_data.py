@@ -54,9 +54,9 @@ def generate(root):
             page["hasPart"] = [{"@type": "Question", "name": text(d.summary),
                                 "acceptedAnswer": {"@type": "Answer", "text": text(d.p)}}
                                for d in doc.select("#faq details")]
-            video = doc.select_one(".agency-intro video")
+            video = doc.select_one("#film video")
             page["video"] = {"@type": "VideoObject", "name": text(doc.select_one("#intro-heading")),
-                             "description": text(doc.select_one(".agency-intro p:not(.badge)")),
+                             "description": text(doc.select_one("#film p:not(.kicker)")),
                              "thumbnailUrl": urljoin(base, video["poster"]),
                              "contentUrl": urljoin(base, video["src"]),
                              "uploadDate": "2026-12-18", "duration": "PT30S",
