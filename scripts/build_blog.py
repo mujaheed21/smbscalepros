@@ -113,10 +113,23 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
     team = path.stem == "team"
     url = "/team/" if team else f"/services/{path.stem}/"
     image = f"/images/{photo}.webp"
-    headline, lead, details = body.split("\n\n", 2)
     contact = "/#contact" if team else f"/?service={path.stem}#contact"
     visual = "" if team else f'<img class="cover" src="{image}" alt="">'
     if team:
+        intro, details = body.split("\n\n## ", 1)
+        headline, story = intro.split("\n\n", 1)
+
+        def founding_story(tag, link=""):
+            return f"""<header class="origin">
+          <div><p class="kicker">{escape(label)}</p>
+          <{tag}>{markdown.markdown(headline[2:])[3:-4]}</{tag}></div>
+          <div>{markdown.markdown(story)}{link}</div>
+        </header>"""
+
+        link = '<a class="text-link" href="/team/">Meet the team ↗</a>'
+        home = re.sub(r"(?<=<!-- founding story -->).*?(?=<!-- end founding story -->)",
+                      lambda _: "\n    " + founding_story("h2", link) + "\n    ", home, flags=re.S)
+        (root / "index.html").write_text(home)
         *members, editorial = details.removeprefix("## ").split("\n## ")
         profiles = ""
         for member in members:
@@ -125,17 +138,14 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
               <div><h2>{escape(name)}</h2>{markdown.markdown(bio)}</div>
             </section>"""
         content = f"""<article class="team-page">
-        <header class="team-head">
-          <p class="badge">{escape(label)}</p>
-          <h1>{escape(headline.removeprefix('# '))}</h1>
-          <p class="lede">{escape(lead)}</p>
-        </header>
+        {founding_story("h1")}
         {profiles}
         <section class="prose">{markdown.markdown('## ' + editorial)}</section>
         <a class="button" href="{contact}">Contact the team ↗</a>
         </article>"""
         publish(url, escape(title), escape(description), image, content, "website")
         continue
+    headline, lead, details = body.split("\n\n", 2)
     details = markdown.markdown(details)
     action = "Request a quote"
     content = f"""<article class="detail">

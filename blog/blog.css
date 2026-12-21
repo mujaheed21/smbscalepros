@@ -45,8 +45,6 @@
 @media(max-width:850px){.detail-head{grid-template-columns:1fr;gap:1.75rem}.detail .prose{margin-top:2rem}}
 
 .team-page {max-width:1000px;margin:auto;text-align:center}
-.team-head {max-width:670px;margin:0 auto clamp(2rem,5vw,4rem)}
-.team-head .lede {margin-inline:auto}
 .team-page .profile {
   display:grid;
   grid-template-columns:28% minmax(0,1fr);
