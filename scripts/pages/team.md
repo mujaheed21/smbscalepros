@@ -10,7 +10,11 @@ SMB Scale Pros is led by Mujahid Khalid, Mustapha Adam and Huzaifa Dokaji. The f
 
 **Co-founder**
 
-> Sample bio pending confirmation. Mujahid helps small businesses turn service descriptions into mobile pages with a clear route to booking.
+Mujahid has spent years designing and refining WordPress websites for businesses, educational institutions, online stores and service providers. He pairs a designer’s eye for layout with the technical expertise to keep sites reliable after launch.
+
+He specializes in Elementor Pro and WooCommerce, refining layouts for phones, tablets and desktops and structuring pages so customers and search engines can understand them.
+
+Mujahid previously served as On-Page Lead at Stryker Digital. He has completed **146 on-page SEO packages across 795 pages**.
 
 ## Mustapha Adam
 
