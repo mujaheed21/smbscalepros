@@ -1390,7 +1390,17 @@ h3 {
 .narrative,.film-grid{padding-block:clamp(4rem,7vw,7rem)}
 .chapter{align-items:end;margin-bottom:3rem}
 .journey,.trade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
-.journey .service-card{padding:0;border-radius:0;box-shadow:none;transform:none}
+.journey .service-card {
+  padding: 0 0 1.5rem;
+  background: white;
+  border-radius: 1.2rem;
+  box-shadow: 0 3px 8px #08243c0d, 0 12px 30px #08243c1a;
+  transform: none;
+}
+.journey .service-card > :not(.scene) {
+  margin-inline: clamp(1rem, 1.6vw, 1.5rem);
+}
+.journey .scene { border-radius: 1.2rem 1.2rem 0 0; }
 .journey h3{font-size:1.45rem;margin:1.6rem 0 .65rem}
 .journey .service-card p:not(.kicker){font-size:1rem;color:var(--muted);margin-bottom:1.5rem}
 .scene{aspect-ratio:1.48;display:grid;place-items:center;border-radius:1.2rem;background:#dff2f2;padding:1rem}
