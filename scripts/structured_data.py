@@ -61,7 +61,7 @@ def generate(root):
                              "description": text(doc.select_one("#film p:not(.kicker)")),
                              "thumbnailUrl": urljoin(base, video["poster"]),
                              "contentUrl": urljoin(base, video["src"]),
-                             "uploadDate": "2026-12-18", "duration": "PT30S",
+                             "uploadDate": "2026-12-22", "duration": "PT30S",
                              "publisher": publisher}
         else:
             trail = [("Home", base)]
