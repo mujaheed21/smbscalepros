@@ -2,9 +2,9 @@ Local & Technical SEO for Small Businesses
 Help customers find your services in local search. Explore our five-page SEO sprint, technical checks and reporting. Request an SEO review.
 brooklyn-roofing
 Local & Technical SEO
-# Local and technical SEO for small businesses
+# Get found for the local jobs you want
 
-We improve service pages, technical accessibility and local business information so customers searching for your work can find the right page.
+A homeowner three streets away may be searching for exactly the work your crew wants. We match your service pages and Google Business Profile to those searches and fix technical issues that keep pages out of the results.
 
 ## What is a five-page SEO sprint?
 

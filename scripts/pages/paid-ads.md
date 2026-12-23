@@ -2,9 +2,9 @@ Paid Search & Social Ads for Small Businesses
 Reach customers with Google and Meta ads. See how we plan budgets, build campaigns and track qualified leads. Request a paid ads plan.
 queens-electrical
 Paid Search & Social Ads
-# Search and social ads for the jobs you want
+# Put your ad budget behind better leads
 
-We build and manage Google and Meta campaigns around your offer, service area and budget. We track which ads lead to qualified enquiries so you can decide where to spend next.
+Which Google and Meta ads bring in jobs worth quoting? We combine campaign data with feedback from your team to refine targeting, reduce wasted spend and track the cost of a qualified enquiry.
 
 ## Should I start with Google Ads or Meta ads?
 

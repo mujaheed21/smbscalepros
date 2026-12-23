@@ -147,7 +147,11 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
         continue
     headline, lead, details = body.split("\n\n", 2)
     details = markdown.markdown(details)
-    action = "Request a quote"
+    action = "Talk to a Founder"
+    if path.stem == "agencies":
+        url = "/agencies/"
+        contact = "/contact/?service=seo&amp;stage=agency"
+        action = "Discuss a partnership"
     content = f"""<article class="detail">
     <header class="detail-head">
       <div><p class="badge">{escape(label)}</p>

@@ -37,7 +37,7 @@ if (forms.length) {
       captcha.hidden = false;
       const id = window.grecaptcha.render(captcha, {
         sitekey: captcha.dataset.sitekey,
-        size: captcha.clientWidth < 304 ? "compact" : "normal",
+        size: (captcha.clientWidth || form.clientWidth - 72) < 304 ? "compact" : "normal",
       });
       widgets.set(form, id);
     }
@@ -68,6 +68,7 @@ for (const briefForm of forms) {
       formStatus.textContent = "Please complete the CAPTCHA before sending.";
       return;
     }
+    const label = button.textContent;
     button.disabled = true;
     button.textContent = "Sending…";
     formStatus.textContent = "";
@@ -91,7 +92,7 @@ for (const briefForm of forms) {
     } finally {
       button.disabled = false;
       window.grecaptcha.reset(widget);
-      button.textContent = "Send enquiry";
+      button.textContent = label;
     }
   });
 }
@@ -108,6 +109,42 @@ if (serviceField) {
   }
 }
 
+const detailedForm = document.querySelector("#brief-form");
+if (detailedForm) {
+  if (new URLSearchParams(location.search).get("stage") === "agency") {
+    detailedForm.elements.stage.value = "Looking for agency support";
+  }
+  const next = detailedForm.querySelector(".next-step");
+  const back = detailedForm.querySelector(".prev-step");
+  const first = [...detailedForm.querySelectorAll("label:has(~ .next-step)")];
+  const second = [...detailedForm.querySelectorAll(".prev-step ~ label, .prev-step ~ button, .brief-note")];
+  function showDetails(open) {
+    first.forEach(el => el.hidden = open);
+    second.forEach(el => el.hidden = !open);
+    next.hidden = open;
+    back.hidden = !open;
+    detailedForm.classList.toggle("contact-first", !open);
+  }
+  next.onclick = () => {
+    const invalid = first.find(el => !el.control.validity.valid);
+    if (invalid) return invalid.control.reportValidity();
+    showDetails(true);
+    second[0].control.focus();
+  };
+  back.onclick = () => {
+    showDetails(false);
+    first[0].control.focus();
+  };
+  detailedForm.addEventListener("keydown", event => {
+    if (!next.hidden && event.key === "Enter" && event.target.matches("input")) {
+      event.preventDefault();
+      next.click();
+    }
+  });
+  detailedForm.addEventListener("reset", () => showDetails(false));
+  showDetails(false);
+}
+
 const estimator = document.querySelector(".estimator");
 if (estimator) {
   const fields = [...estimator.querySelectorAll("input")];
@@ -115,31 +152,40 @@ if (estimator) {
   const messages = {
     spend: "Enter $0 or more, to the nearest cent.",
     leads: "Enter a whole number of leads, zero or more.",
+    target: "Enter a percentage from 0 to 100.",
     rate: "Enter a percentage from 0 to 100.",
     "job-value": "Enter $0 or more, to the nearest cent.",
   };
 
   function display(id, value) {
     document.getElementById(id).textContent = Number.isFinite(value)
-      ? (id === "roas" ? value.toFixed(2) + "×" : dollars.format(value))
+      ? (id.endsWith("customers") ? +value.toFixed(2) : id.endsWith("roas") ? value.toFixed(2) + "×" : dollars.format(value))
       : "—";
   }
 
   function calculate() {
-    const [spend, leads, rate, value] = fields.map((field) => {
+    const [spend, leads, rate, target, value] = fields.map((field) => {
       const valid = field.validity.valid;
       field.setAttribute("aria-invalid", String(!valid));
       document.getElementById(field.id + "-error").textContent =
         valid ? "" : messages[field.id];
       return valid ? field.valueAsNumber : NaN;
     });
-    const customers = leads * (rate / 100);
-    const revenue = customers * value;
-    display("revenue", revenue);
-    display("cpl", spend / leads);
-    display("cac", spend / customers);
-    display("roas", revenue / spend);
-    display("remaining", revenue - spend);
+    for (const [prefix, percent] of [["", rate], ["new-", target]]) {
+      const customers = leads * percent / 100;
+      const revenue = customers * value;
+      display(prefix + "customers", customers);
+      display(prefix + "revenue", revenue);
+      display(prefix + "cpl", spend / leads);
+      display(prefix + "cac", spend / customers);
+      display(prefix + "roas", revenue / spend);
+      display(prefix + "remaining", revenue - spend);
+    }
+    const change = leads * (target - rate) * value / 100;
+    document.getElementById("difference").textContent = Number.isFinite(change)
+      ? change === 0 ? "No change in monthly revenue"
+        : dollars.format(Math.abs(change)) + (change > 0 ? " more" : " less") + " in monthly revenue"
+      : "Enter valid figures to compare revenue.";
   }
 
   estimator.addEventListener("input", calculate);
