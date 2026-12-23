@@ -1,3 +1,19 @@
+const themeButton = document.querySelector(".theme-toggle");
+const root = document.documentElement;
+function syncTheme() {
+  const dark = root.dataset.theme === "dark";
+  themeButton.setAttribute("aria-pressed", String(dark));
+  themeButton.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  const color = document.querySelector('meta[name="theme-color"]');
+  if (color) color.content = dark ? "#080e19" : "#f1f5f9";
+}
+syncTheme();
+themeButton.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  syncTheme();
+  try { localStorage.setItem("smb-theme", root.dataset.theme); } catch {}
+});
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
 

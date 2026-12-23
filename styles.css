@@ -510,7 +510,7 @@ h3 {
     padding-block: 4rem;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .shell {
     padding-inline: 1rem;
   }
@@ -545,6 +545,8 @@ h3 {
   .site-nav .button {
     margin-top: 0.35rem;
   }
+}
+@media (max-width: 760px) {
   .cards {
     grid-template-columns: 1fr;
   }
@@ -1577,3 +1579,55 @@ h3 {
 .brief-form:not(.contact-first) .enquiry-intro {display:none}
 .enquiry-intro h3 {font-size:1.55rem}
 .brief-form .enquiry-intro p {font-size:1rem;color:var(--muted);margin:.4rem 0 .75rem}
+
+/* Shared wordmark and theme switch */
+.brand img {width:206px;height:auto}
+.brand .reverse-logo,.site-footer .primary-logo,.theme-toggle .sun,
+[data-theme=dark] .primary-logo,[data-theme=dark] .theme-toggle .moon {display:none}
+.site-footer .reverse-logo,[data-theme=dark] .reverse-logo,[data-theme=dark] .theme-toggle .sun {display:block}
+.nav-row .brand {margin-right:auto}
+.theme-toggle {
+  display:grid;place-items:center;flex:none;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--raised);color:var(--ink);border:1px solid var(--line)
+}
+.theme-toggle:hover {color:var(--blue-text);border-color:currentColor}
+@media(max-width:1100px){.nav-row .brand img{width:180px}}
+@media(max-width:480px){.nav-row .brand img{width:min(49vw,185px)}}
+
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#080e19;--surface:#111d30;--raised:#0b1424;--line:#293c55;
+  --ink:#f3f7ff;--text:#d1dded;--muted:#b2c2d8;
+  --blue:#1463cd;--blue-text:#7abaff;--blue-dark:#104eab;--pill:#173254;
+  --shadow:0 12px 32px #0003;
+}
+[data-theme=dark] .story-home {background:var(--bg);--ocean:#72e5db}
+[data-theme=dark] .site-header {background:#080e19f5}
+[data-theme=dark] :is(.site-nav,.menu-toggle) {color:var(--ink)}
+@media(max-width:960px){[data-theme=dark] :is(.site-nav,.menu-toggle){background:var(--surface)}}
+[data-theme=dark] :is(.trades,.people,.site-footer) {background:#0b1422}
+[data-theme=dark] :is(.film,.contact) {background:linear-gradient(120deg,#0f2541,#0b192b)}
+[data-theme=dark] .opening::before {background:linear-gradient(90deg,#060e1df7,#081629b0),linear-gradient(transparent,#080e19),url(images/brooklyn-roofing.webp) center/cover}
+[data-theme=dark] :is(.journey .service-card,.card,.accordion details,.brief-form,.opening .hero-form,.estimator,.story,.profile) {
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)
+}
+[data-theme=dark] :is(.brief-form input,.brief-form textarea,.brief-form select,.estimator input) {
+  color:var(--ink);background:var(--raised);border-color:#465d77
+}
+[data-theme=dark] ::placeholder {color:#98adc6}
+[data-theme=dark] :is(.paths article,.comparison th,.comparison td,.more,.prose td,.prose th) {border-color:var(--line)}
+[data-theme=dark] .comparison tr>:last-child {color:#75ecd9}
+[data-theme=dark] .estimate-fields small {color:#ffaead}
+[data-theme=dark] .search-scene {background:linear-gradient(140deg,#143e45,#102632)}
+[data-theme=dark] .book-scene {background:linear-gradient(140deg,#193760,#13233a)}
+[data-theme=dark] :is(.book-scene,.search-scene) .mock {background:#0b1525;border:1px solid #31455f}
+[data-theme=dark] .mock strong {color:#87d7ff}
+[data-theme=dark] .book-scene b {color:#87f4d8;background:#103637}
+[data-theme=dark] :is(.prose blockquote,.prose th) {background:#172b46}
+[data-theme=dark] .prose table {background:var(--surface)}
+[data-theme=dark] .story strong {background:var(--blue)}
+[data-theme=dark] .feature strong {color:white}
+[data-theme=dark] .story:not(.feature) strong {background:none}
+[data-theme=dark] .skip-link {background:var(--surface)}
+[data-theme=dark] .contact .form-status {color:var(--blue-text)}
