@@ -4,6 +4,7 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 from string import Template
+import json
 import re
 
 import markdown
@@ -20,6 +21,44 @@ def shared(fragment):
     fragment = re.sub(r'((?:href|src)=")(?!/|[a-z]+:)', r'\1/', fragment)
     return fragment.replace('href="/#main"', 'href="#main"').replace('href="/#top"', 'href="/"')
 
+
+social = json.loads((root / "scripts/social.json").read_text())
+
+
+def preview(url, title, summary, kind):
+    if url in social:
+        headline, description, category, first, last = social[url]
+        title = escape(headline if "SMB Scale Pros" in headline else headline + " | SMB Scale Pros")
+        summary = escape(description)
+        alt = escape(f"SMB Scale Pros — {category}. {first} {last}")
+        slug = url.strip("/").replace("/", "-") or "home"
+    else:
+        # New posts can publish before custom artwork is available.
+        title += " | SMB Scale Pros"
+        slug = "home"
+        alt = "SMB Scale Pros — More qualified leads. More profitable jobs."
+    path = f"images/social/{slug}.jpg"
+    digest = sha256((root / path).read_bytes()).hexdigest()[:12]
+    image = f"{base}/{path}?v={digest}"
+    return f"""<meta property="og:url" content="{base}{url}">
+<meta property="og:site_name" content="SMB Scale Pros">
+<meta property="og:type" content="{kind}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{summary}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{summary}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{alt}">"""
+
+
+home = re.sub(r'<meta property="og:url".*?(?=<link rel="icon")',
+              lambda _: preview("/", "", "", "website") + "\n    ", home, count=1, flags=re.S)
 
 portraits = {}
 for slug, name, initials in [
@@ -45,7 +84,7 @@ footer = shared(home[home.index("<footer"):]).replace('href="/"', 'href="#top"')
 assets = shared(home[home.index('<link rel="icon"'):home.index("</head>")])
 
 
-def publish(url, title, summary, image, content, kind="article"):
+def publish(url, title, summary, content, kind="article"):
     folder = root / url.lstrip("/")
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(f"""<!doctype html>
@@ -55,11 +94,7 @@ def publish(url, title, summary, image, content, kind="article"):
 <title>{title} | SMB Scale Pros</title>
 <meta name="description" content="{summary}">
 <link rel="canonical" href="{base}{url}">
-<meta property="og:url" content="{base}{url}">
-<meta property="og:title" content="{title} | SMB Scale Pros">
-<meta property="og:type" content="{kind}">
-<meta property="og:image" content="{base}{image}">
-<meta property="og:description" content="{summary}">
+{preview(url, title, summary, kind)}
 {assets}<link rel="stylesheet" href="/blog/blog.css?v={version}">
 </head>
 {header}<main class="shell journal" id="main">{content}</main>
@@ -102,11 +137,11 @@ listing = f"""<p class="eyebrow"><span></span> SMB SCALE PROS BLOG</p>
 <h1>Search skills for small businesses</h1><p class="intro">{intro}</p>
 <div class="stories">{''.join(card(p, i == 0) for i, p in enumerate(posts))}</div>"""
 publish("/blog/", "Small Business SEO Guides &amp; Case Studies",
-        "Learn how to improve local visibility, write page titles and track qualified leads. Browse our SEO guides and case studies for small businesses.", posts[0]["image"], listing, "website")
+        "Learn how to improve local visibility, write page titles and track qualified leads. Browse our SEO guides and case studies for small businesses.", listing, "website")
 for i, post in enumerate(posts):
     others = posts[i+1:] + posts[:i]
     content = template.substitute(post, related="".join(map(card, others[:2])))
-    publish(post["url"], post["seo_title"], post["description"], post["image"], content)
+    publish(post["url"], post["seo_title"], post["description"], content)
 
 for path in sorted((root / "scripts/pages").glob("*.md")):
     title, description, photo, label, body = path.read_text().split("\n", 4)
@@ -143,7 +178,7 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
         <section class="prose">{markdown.markdown('## ' + editorial)}</section>
         <a class="button" href="{contact}">Contact the team ↗</a>
         </article>"""
-        publish(url, escape(title), escape(description), image, content, "website")
+        publish(url, escape(title), escape(description), content, "website")
         continue
     headline, lead, details = body.split("\n\n", 2)
     details = markdown.markdown(details)
@@ -162,7 +197,7 @@ for path in sorted((root / "scripts/pages").glob("*.md")):
     <div class="prose">{details}
       <a class="button" href="{contact}">{action} ↗</a>
     </div></article>"""
-    publish(url, escape(title), escape(description), image, content, "website")
+    publish(url, escape(title), escape(description), content, "website")
 
 # Keep the detailed form and CAPTCHA configuration identical across both pages.
 start = home.index('<form class="brief-form" id="brief-form"')
@@ -171,6 +206,6 @@ form = form.replace('value="Homepage detailed enquiry"', 'value="Contact page"')
 contact_page = Template((root / "scripts/contact.html").read_text())
 publish("/contact/", "Contact Us – Talk to a Founder",
         "Need help with website design, paid ads or local SEO? Tell the founders of SMB Scale Pros about your goals and request a tailored proposal today.",
-        "/images/team/mustapha.webp", contact_page.substitute(form=form), "website")
+        contact_page.substitute(form=form), "website")
 
 generate(root)
