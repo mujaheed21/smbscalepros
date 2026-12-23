@@ -83,10 +83,10 @@
   color:#eef8ff;
   font-size:1.1rem;
 }
-.reach-copy :is(.kicker,.text-link,.contact-email),.reach-copy li::before {color:#8cdeff}
+.reach-copy :is(.kicker,.text-link,.contact-email),.reach-copy li::before {color:var(--blue-light)}
 .reach-copy .contact-email {display:inline-block;margin-top:1rem;overflow-wrap:anywhere}
 .reach-copy h1 {color:white;line-height:1.05}
-.reach-copy em {font:italic 1.08em Georgia,serif;color:var(--teal)}
+.reach-copy em {font:italic 1.08em Georgia,serif;color:var(--brand-accent)}
 .reach-copy h2 {margin-top:2rem;padding-top:1.75rem;border-top:1px solid #ffffff40;color:white;font-size:1.55rem}
 .reach-copy ul {font-size:1rem;gap:1rem}
 .reach-copy li {padding-left:1.5rem}
