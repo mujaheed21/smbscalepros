@@ -17,3 +17,11 @@ Install Python Markdown once with `python3 -m pip install Markdown beautifulsoup
 The blog build also regenerates Schema.org JSON-LD for the homepage and blog from published HTML. Run it after editing services, founders, FAQs or the homepage video. Update the video publication date and duration in scripts/structured_data.py if replacing the film.
 
 Edit service and team copy in `scripts/pages/` and run `python3 scripts/build_blog.py` to refresh all generated pages and structured data. Keep the first four lines for title, description, image stem and label. Replace the marked sample bios with approved details when available.
+
+## Search indexing and deployment
+
+The preferred origin is `https://smbscalepros.com`. The build regenerates `sitemap.xml` with all published canonical pages. Upload it and `robots.txt` to the public document root along with the site. Also upload the hidden `.htaccess` file: it permanently redirects www, HTTP and explicit index.html URLs to the preferred URLs on Hostinger's Apache/LiteSpeed hosting. If the server already has an `.htaccess`, merge these rules before other rewrites and preserve its existing cache/security settings. Confirm redirects on the live host after deployment; Python's preview server does not process `.htaccess`.
+
+The December 28 export in `audit/` contains **9** examples of “Alternate page with proper canonical tag”, not 11 distinct pages blocked from indexing. Eight are www duplicates; the homepage `?service=seo` URL is an intentional query variant. Keep query parameters working for form preselection and keep its canonical pointing to the clean homepage. Alternate URLs should not be indexed separately; this report alone does not establish whether their canonical pages are indexed.
+
+After deployment, submit `https://smbscalepros.com/sitemap.xml` in Google Search Console. Inspect the clean non-www URLs, check Google's selected canonical, and request indexing for any canonical pages that are missing. Redirected URLs may instead appear as “Page with redirect”; that is expected. Google must recrawl before reports change, and indexing is not guaranteed. If Search Console shows 11 affected URLs, export the remaining examples/reasons for diagnosis.

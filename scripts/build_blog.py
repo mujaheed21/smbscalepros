@@ -6,6 +6,7 @@ from pathlib import Path
 from string import Template
 import json
 import re
+import xml.etree.ElementTree as ET
 
 import markdown
 from structured_data import generate
@@ -15,6 +16,7 @@ home = (root / "index.html").read_text()
 template = Template((root / "scripts/article.html").read_text())
 version = sha256((root / "blog/blog.css").read_bytes()).hexdigest()[:12]
 base = "https://smbscalepros.com"
+published_urls = {base + "/"}
 
 
 def shared(fragment):
@@ -85,6 +87,7 @@ assets = shared(home[home.index('<link rel="icon"'):home.index("</head>")])
 
 
 def publish(url, title, summary, content, kind="article"):
+    published_urls.add(base + url)
     folder = root / url.lstrip("/")
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "index.html").write_text(f"""<!doctype html>
@@ -209,3 +212,12 @@ publish("/contact/", "Contact Us – Talk to a Founder",
         contact_page.substitute(form=form), "website")
 
 generate(root)
+
+# Use this build's published routes so retired or template pages cannot leak in.
+ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+sitemap = ET.Element("{http://www.sitemaps.org/schemas/sitemap/0.9}urlset")
+for url in sorted(published_urls):
+    entry = ET.SubElement(sitemap, "{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+    ET.SubElement(entry, "{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text = url
+ET.indent(sitemap)
+ET.ElementTree(sitemap).write(root / "sitemap.xml", encoding="utf-8", xml_declaration=True)

@@ -1,0 +1,15 @@
+# Hostinger Apache/LiteSpeed: use the same origin as the canonical tags.
+RewriteEngine On
+
+# Only redirect explicit index.html requests, not internal directory indexes.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[?\s] [NC]
+RewriteRule ^(.*)index\.html$ https://smbscalepros.com/$1 [R=301,L]
+
+# Keep the path and query string (including enquiry service selections).
+RewriteCond %{HTTP_HOST} ^www\.smbscalepros\.com(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://smbscalepros.com%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^smbscalepros\.com(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://smbscalepros.com%{REQUEST_URI} [R=301,L]
