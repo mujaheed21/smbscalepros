@@ -21,6 +21,9 @@ def generate(root):
            "name": "SMB Scale Pros", "url": base,
            "logo": urljoin(base, home.select_one(".brand img")["src"]),
            "email": text(home.select_one(".contact-email"))}
+    linkedin = home.select_one('.site-footer a[rel~="me"][href^="https://www.linkedin.com/company/"]')
+    if linkedin:
+        org["sameAs"] = [linkedin["href"]]
     publisher = ref(org["@id"])
     site = {"@type": "WebSite", "@id": base + "#website", "url": base,
             "name": org["name"], "publisher": publisher, "inLanguage": "en"}
